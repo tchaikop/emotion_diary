@@ -79,7 +79,7 @@ function Editor({ onSubmit }) {
       <div className="Editor_section bottom_section">
         <Button text={"취소하기"} onClick={handleOnGoBack} />
         <Button text={"작성완료"} type={"positive"} onClick={handleSubmit} />
-        <h4>작성 왼료</h4>
+        
       </div>
     </div>
   );

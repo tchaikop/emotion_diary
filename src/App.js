@@ -14,7 +14,7 @@ function reducer(state, action){
 
        case "UPDATE": {
       return  state.map((item)=>
-          item.id === action.data.id ? {...action.data} : item
+          String(item.id) === String(action.data.id) ? {...action.data} : item
         
         );
     }  

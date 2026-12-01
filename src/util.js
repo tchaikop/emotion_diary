@@ -54,3 +54,17 @@ export const emotionList = [
 
   { id: 5, name: "끔직함", img: getEmotionImgById(5) },
 ];
+
+export const getMonthRangeByDate = (date) => {
+const beginTimeStamp = new Date(date.getFullYear(), date.getMonth(), 1).getTime();
+const endTimeStamp = new Date(
+date.getFullYear(),
+date.getMonth() + 1,
+0,
+23,
+59,
+59
+).getTime();
+return { beginTimeStamp, endTimeStamp };
+};
+

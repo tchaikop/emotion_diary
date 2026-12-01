@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Editor.css";
 import { getFormattedDate,emotionList } from "../util";
 import { useNavigate } from "react-router-dom";
 import Button from "./Button";
 import EmotionItem from "./EmotionItem";
 
-function Editor({ onSubmit }) {
+function Editor({initData, onSubmit }) {
   const navigate = useNavigate();
 
   // 일기 셋트(일기 객체)
@@ -36,6 +36,17 @@ function Editor({ onSubmit }) {
   function handleOnGoBack() {
     navigate(-1); //뒤로 가기 한 페이지
   }
+
+  useEffect(()=>{
+    if (initData) {
+      setState({
+        ...initData,
+
+        date: getFormattedDate(new Date(parseInt(initData.date)))
+      }
+    );
+  }
+  }, [initData]);
 
   function handleChangeEmotion(emotionId) {
         setState({

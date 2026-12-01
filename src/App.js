@@ -14,7 +14,7 @@ function reducer(state, action){
 
        case "UPDATE": {
       return  state.map((item)=>
-          item.id === action.data.id ? {...action.date} : item
+          item.id === action.data.id ? {...action.data} : item
         
         );
     }  
@@ -22,7 +22,7 @@ function reducer(state, action){
     case "DELETE" : {
       return  state.filter((item)=>
 
-            item.id !== action.targetId
+           String(item.id) !== String(action.targetId)
 
     );
 
@@ -148,7 +148,7 @@ onDelete,
         <Route path="/" element={<Home />} />
         <Route path="/new" element={<New />} />
         <Route path="/diary/:id" element={<Diary />} />
-        <Route path="/edit" element={<Edit />} />
+        <Route path="/edit/:id" element={<Edit />} />
       </Routes>
     </div>
    

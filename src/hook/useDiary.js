@@ -22,7 +22,7 @@ function useDiary(id) {
             navigate("/");
         }
 
-    },[id,data]);
+    },[id]);
     
 
 

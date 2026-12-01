@@ -19,7 +19,7 @@ function DiaryList({data}) {
 
 useEffect(()=>{
     const compare = (a, b) => {
-        if (sortType === "latest") {
+        if (sortType !== "latest") {
             return Number(b.date) - Number(a.date);  //내림차순 정렬
         } else {
             return Number(a.date) - Number(b.date);  //오름 차순 정렬

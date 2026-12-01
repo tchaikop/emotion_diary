@@ -19,7 +19,7 @@ function useDiary(id) {
             setDiary(matchDiary);
         }else {
             alert("일기가 없네");
-            navigate("/");
+            navigate("/",{replace:true});
         }
 
     },[id]);

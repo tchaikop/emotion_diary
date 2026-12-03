@@ -42,11 +42,11 @@ function App() {
 
   // 1. 초기 데이터 조회 (GET)
   useEffect(() => { 
-    axios
+    axios                   
       .get(API_URL)
       .then((res) => {
         const formattedData = res.data
-          .map((item) => ({
+          .map((item) => ({                
             ...item,
             emotionId: Number(item.emotionId),
           }))
@@ -62,7 +62,7 @@ function App() {
         console.error("일기 목록 불러오기 실패:", err);
         setIsDataLoaded(true);
       });
-  }, []);
+  }, []);  
 
   // 2. 새 일기 생성 (POST)
   async function onCreate(date, content, emotionId) {
@@ -85,11 +85,11 @@ function App() {
     }
   }
 
-  // 3. 기존 일기 수정 (PUT)
+  // 3. 기존 일기 수정 (PUT)  
   async function onUpdate(targetId, date, content, emotionId) {
     try {
       const res = await axios.put(`${API_URL}/${targetId}`, {
-        date: new Date(date).getTime(),
+        date: new Date(date).getTime(),  
         content,
         emotionId: String(emotionId),
       });

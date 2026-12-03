@@ -68,7 +68,7 @@ function App() {
   async function onCreate(date, content, emotionId) {
     try {
       const res = await axios.post(API_URL, {
-        date: new Date(date).getTime(),
+        date: new Date().getTime(),
         content,
         emotionId: String(emotionId),
       });
